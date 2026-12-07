@@ -18,14 +18,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Kalam:wght@400;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Naskh+Arabic:wght@400;500;700&family=Scheherazade+New:wght@400;700&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Hanken+Grotesk:wght@400;500;600&family=Kalam:wght@400;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Naskh+Arabic:wght@400;500;700&family=Scheherazade+New:wght@400;700&family=Schibsted+Grotesk:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
 <script>
 (function(){
   var d = document.documentElement, params = new URLSearchParams(location.search), q = params.get('mode'), mq = matchMedia('(prefers-color-scheme: light)'), KEY = 'asmaDuaLog.ui.appearance', pref = 'auto';
   var type = params.get('type');
-  d.dataset.type = type === 'b' || type === 'c' ? type : 'a';
+  d.dataset.type = (type === 'a' || type === 'b' || type === 'c') ? type : '';
   var tabQ = params.get('tabs');
-  d.dataset.tabs = (tabQ === 'rename' || tabQ === 'session' || tabQ === 'timeline') ? tabQ : 'merge';
+  d.dataset.tabs = (tabQ === 'merge' || tabQ === 'rename' || tabQ === 'session' || tabQ === 'timeline') ? tabQ : 'live';
   try { var v = localStorage.getItem(KEY); if (v === 'light' || v === 'dark') pref = v; } catch (e) {}
   var forced = q === 'day' || q === 'night';   // ?mode= wins, so tests can pin a look
   function set(){ var m = forced ? q : pref === 'light' ? 'day' : pref === 'dark' ? 'night' : mq.matches ? 'day' : 'night'; d.dataset.mode = m; d.dataset.appearance = pref; var t = document.querySelector('meta[name=theme-color]'); if (t) t.content = m === 'day' ? '#E2E8F2' : '#171F38'; }
@@ -36,7 +36,7 @@
 </script>
 <style>
   :root{
-    --ui:'Crimson Pro',Georgia,serif; --disp:'EB Garamond','Iowan Old Style',Georgia,serif; --ar:'Amiri','Noto Naskh Arabic',serif;
+    --ui:'Hanken Grotesk',system-ui,sans-serif; --disp:'Young Serif',Georgia,serif; --ar:'Amiri','Noto Naskh Arabic',serif;
     --disp-size:1.22rem; --ar-size:1.62rem; --ar-leading:2; --title-ar-size:clamp(2.05rem,6vw,2.7rem);
     --radius:4px;
     --bg:var(--ground); --card:var(--sheet); --card-hover:color-mix(in srgb,var(--sheet) 90%,var(--madder));
@@ -55,6 +55,7 @@
     --c-majesty:#8A6A12; --c-mercy:#8E4A6C; --c-power:#9A332C; --c-knowledge:#2E5E9A; --c-creation:#1F7A4E;
     --c-forgiveness:#6A4A9A; --c-provision:#8A6414; --c-justice:#6E5E30; --c-guardianship:#0E7568; --c-life:#3E4288;
     --c-oneness:#6A5E28; --c-guidance:#1A7490; --c-exaltation:#A85A38; --c-response:#8A3E72; --c-time:#3E5E86; }
+  html[data-type=a]{ --ui:'Crimson Pro',Georgia,serif; --disp:'EB Garamond','Iowan Old Style',Georgia,serif; --ar:'Amiri','Noto Naskh Arabic',serif; }
   html[data-type=b]{ --ui:'Atkinson Hyperlegible',system-ui,sans-serif; --disp:'Kalam',cursive; --ar:'Scheherazade New','Amiri',serif; --disp-size:1.16rem; --ar-size:1.7rem; --ar-leading:2.15; --title-ar-size:clamp(2.1rem,6vw,2.75rem); }
   html[data-type=c]{ --ui:'Schibsted Grotesk',system-ui,sans-serif; --disp:'Newsreader',Georgia,serif; --ar:'Noto Naskh Arabic','Amiri',serif; --disp-size:1.14rem; --ar-size:1.5rem; --ar-leading:1.95; --title-ar-size:clamp(1.95rem,5.6vw,2.55rem); }
   html[data-mode=night]{ color-scheme:dark;
@@ -183,7 +184,7 @@
   :root{ --appbar-h:54px; --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px); --fav:var(--accent-ink); }
   body{ -webkit-tap-highlight-color:transparent; padding-left:env(safe-area-inset-left,0px); padding-right:env(safe-area-inset-right,0px); }
   [hidden]{ display:none !important; }
-  .appbar{ position:sticky; top:0; z-index:20; padding-top:var(--safe-t); background:var(--bg); border-bottom:1px solid var(--hairline); }
+  .appbar{ position:sticky; top:0; z-index:20; padding-top:var(--safe-t); background:transparent; border-bottom:none; }
   .appbar-in{ position:relative; max-width:1080px; margin:0 auto; height:var(--appbar-h); display:flex; align-items:center; gap:10px; padding:0 14px; }
   .bar-title{ position:absolute; left:0; right:0; margin:0; text-align:center; pointer-events:none; font:600 1.05rem/1 var(--ui); color:var(--ink); }
   .tab{ font-size:.8rem; font-weight:600; color:var(--ink-dim); text-decoration:none; padding:7px 14px; border-radius:999px; white-space:nowrap; transition:background .2s,color .2s; }
@@ -677,7 +678,7 @@
       <h2 id="sheetTitle">Add to the notebook</h2>
       <p>What are you calling on each Name for? Leave any blank and a general supplication will be written for it.</p>
       <div class="target" id="sheetTarget">Saving to the notebook</div>
-      <label class="sheet-opt"><input type="checkbox" id="sheetOneoff"> Just for now (don’t keep in the notebook)</label>
+      <label class="sheet-opt"><input type="checkbox" id="sheetOneoff"> Keep in the notebook</label>
     </div>
     <div class="sheet-body" id="sheetBody"></div>
     <div class="sheet-foot">
@@ -1321,7 +1322,7 @@ function deriveV2(d){
     if (!x) { x = dua('fav|' + (fn || '') + '|' + nt, fn, '', typeof f.saved === 'string' ? f.saved : ''); wording(x, f.text, x.created); }
     x.status = 'keeper';
   });
-  byKey.forEach(x => { if (x.days.size >= 2) x.status = 'keeper'; });
+  byKey.forEach(x => { if (x.status !== 'keeper' && x.status !== 'answered' && x.status !== 'retired') x.status = 'oneoff'; });
   const duas = [...byKey.values()].filter(x => x.versions.length || x.n).map(x => { delete x.days; if (!x.cur && x.versions.length) x.cur = x.versions[x.versions.length - 1].id; return x; });
   return {duas, occ, notes};
 }
@@ -3600,12 +3601,13 @@ document.getElementById('sheetSave').addEventListener('click', async () => {
     savingSheet = false; btn.disabled = false; btn.classList.remove('busy'); btn.textContent = 'Save to the notebook';
     if (sheetWrap.hidden) return;   // user backed out while waiting
   }
-  const status = document.getElementById('sheetOneoff').checked ? 'oneoff' : 'keeper';
+  const keep = document.getElementById('sheetOneoff').checked;
+  const status = keep ? 'keeper' : 'oneoff';
   entries.forEach(e => createDua({n:e.n, memo:e.memo, text:e.text, status:status, how:e.refined ? 'refined' : 'composed'}));
   closeSheet();
   setSelecting(false);
   renderFavorites();
-  location.hash = '#duas';
+  location.hash = keep ? '#duas' : '#pray';
   toast(entries.length + (entries.length === 1 ? ' Name' : ' Names') + (status === 'keeper' ? ' added to the notebook' : ' saved just for now') + (aiNote ? ' \u00B7 ' + aiNote : ''));
 });
 
@@ -4096,7 +4098,7 @@ function createDua(o){
   const same = data.duas.find(d => isLive(d) && (d.n || null) === n && normText(d.memo) === normText(memo) && (memo || normText(curText(d)) === normText(o.text)));
   if (same) { if (o.text && same.status === 'oneoff' && o.status === 'keeper') same.status = 'keeper'; if (o.subject && !same.subject) same.subject = String(o.subject).trim(); saveData(); return same; }
   const at = new Date().toISOString();
-  const d = {id:'d' + uid(), n:n, memo:memo, subject:o.subject ? String(o.subject).trim() : '', versions:[], cur:'', status:o.status || 'keeper', created:at, updated:at};
+  const d = {id:'d' + uid(), n:n, memo:memo, subject:o.subject ? String(o.subject).trim() : '', versions:[], cur:'', status:o.status || 'oneoff', created:at, updated:at};
   const v = {id:'v' + uid(), text:String(o.text || '').trim(), at:at, how:o.how || 'typed'};
   d.versions.push(v); d.cur = v.id;
   data.duas.push(d); saveData();
@@ -4231,7 +4233,8 @@ function renderPray(){
   const wrap = el('div', {class:'pr-wrap'});
   prayView.appendChild(wrap);
   const mode = tabsMode();
-  if (mode === 'timeline' && !TL.prayer) {
+  if (mode === 'live') { /* the live four-tab layout has no extra page heading */ }
+  else if (mode === 'timeline' && !TL.prayer) {
     const nowP = currentPrayer(Date.now());
     wrap.appendChild(el('div', {class:'my-head'}, [el('div', null, [
       el('h1', {text:'Today'}),
@@ -4247,17 +4250,19 @@ function renderPray(){
     window.scrollTo(0, hold);
     return;
   }
-  const head = mode === 'rename'
-    ? ['Now', 'Only this prayer. The full wording stays in Notebook.']
-    : mode === 'session'
-      ? ['This ' + PRAYER_NAME[PRAY.prayer || currentPrayer(Date.now())], 'A session you can leave. The notebook is unchanged when you exit.']
-      : mode === 'timeline'
-        ? [PRAYER_NAME[TL.prayer], 'Only this prayer. Today is the list of the five.']
-        : ['For this prayer', 'Suggestions, Names, and the duas lined up for this salah. The notebook is below.'];
-  const headRow = [el('h1', {text:head[0]}), el('p', {class:'page-sub', text:head[1]})];
-  if (mode === 'session') headRow.push(el('button', {type:'button', class:'btn', text:'Exit to notebook', onclick:() => { setSession(false); location.hash = '#duas'; }}));
-  if (mode === 'timeline') headRow.push(el('button', {type:'button', class:'btn', text:'Back to today', onclick:() => { TL.prayer = null; renderPray(); }}));
-  wrap.appendChild(el('div', {class:'my-head'}, [el('div', null, headRow)]));
+  if (mode !== 'live') {
+    const head = mode === 'rename'
+      ? ['Now', 'Only this prayer. The full wording stays in Notebook.']
+      : mode === 'session'
+        ? ['This ' + PRAYER_NAME[PRAY.prayer || currentPrayer(Date.now())], 'A session you can leave. The notebook is unchanged when you exit.']
+        : mode === 'timeline'
+          ? [PRAYER_NAME[TL.prayer], 'Only this prayer. Today is the list of the five.']
+          : ['For this prayer', 'Suggestions, Names, and the duas lined up for this salah. The notebook is below.'];
+    const headRow = [el('h1', {text:head[0]}), el('p', {class:'page-sub', text:head[1]})];
+    if (mode === 'session') headRow.push(el('button', {type:'button', class:'btn', text:'Exit to notebook', onclick:() => { setSession(false); location.hash = '#duas'; }}));
+    if (mode === 'timeline') headRow.push(el('button', {type:'button', class:'btn', text:'Back to today', onclick:() => { TL.prayer = null; renderPray(); }}));
+    wrap.appendChild(el('div', {class:'my-head'}, [el('div', null, headRow)]));
+  }
   if (PRAY.logged) {
     const L = PRAY.logged;
     wrap.appendChild(el('div', {class:'pr-done'}, [
@@ -4318,6 +4323,19 @@ function renderPray(){
     .sort((a, b) => (((idx.get(b.id) || {}).last) || b.created).localeCompare(((idx.get(a.id) || {}).last) || a.created)).slice(0, 4);
   if (recents.length) wrap.appendChild(el('div', {class:'pr-recents'}, recents.map(d => { const t = subjectOf(d); return el('button', {type:'button', class:'pr-chip', onclick:() => { if (prayHas(d.id)) { toast('Already in this ' + PRAYER_NAME[p]); return; } prayAdd(d.id); keepPlace('pr-free', () => renderPray()); }, text:(t.length > 28 ? t.slice(0, 26) + '\u2026' : t) + ((idx.get(d.id) || {}).count ? ' \u00B7 ' + idx.get(d.id).count + '\u00D7' : '')}); })));
   if (mode === 'rename') wrap.appendChild(el('p', {class:'nb-link'}, ['Full wording is in Notebook. ', el('a', {href:'#duas', text:'Open Notebook'})]));
+  if (mode === 'live') {
+    const q = normText(PRAY.q);
+    const pool = data.duas.filter(d => isLive(d) && (q ? normText(curText(d) + ' ' + d.memo + ' ' + (d.subject || '') + ' ' + (d.n ? BY_N[d.n].tr : '')).includes(q) : d.status === 'keeper'))
+      .sort((a, b) => (((idx.get(b.id) || {}).count) || 0) - (((idx.get(a.id) || {}).count) || 0));
+    wrap.appendChild(el('div', {class:'pr-sec'}, [el('h3', {text:'From My Duas'}), el('small', {text:pool.length + (q ? ' found' : ' more')}),
+      el('span', {class:'pr-sp'}), pool.length > 3 || q ? el('button', {type:'button', class:'btn small ghost', text:PRAY.more || q ? 'Hide' : 'Show', onclick:() => { PRAY.more = !PRAY.more; PRAY.q = ''; renderPray(); }}) : null]));
+    if (PRAY.more || q || (pool.length && pool.length <= 3)) {
+      const s = el('input', {type:'search', class:'field', id:'prSearch', placeholder:'Find a dua\u2026', value:PRAY.q, 'aria-label':'Find a dua', autocomplete:'off', hidden:!PRAY.more && !q});
+      s.addEventListener('input', () => { PRAY.q = s.value; PRAY.more = true; const y = window.scrollY; renderPray(); window.scrollTo(0, y); const x = document.getElementById('prSearch'); if (x) { x.focus({preventScroll:true}); x.setSelectionRange(x.value.length, x.value.length); } });
+      wrap.appendChild(s);
+      pool.slice(0, 40).forEach(d => { const added = prayHas(d.id); wrap.appendChild(prayDuaRow(d, idx, added, () => { if (added) return; prayAdd(d.id); keepPlace('pool-' + d.id, () => renderPray()); }, null, added, 'pool')); });
+    }
+  }
   }
   if (mode === 'merge') {
     const nb = el('section', {id:'notebook', class:'notebook'});
@@ -4466,7 +4484,7 @@ function composeFree(text, variant){
    My Duas and History
    ====================================================================== */
 const duasView = document.getElementById('view-duas');
-const MY = {composer:false, request:'', subject:'', variant:0, draft:null, openId:null, showHist:60, restingOpen:false, answeredOpen:false, removedOpen:false};
+const MY = {composer:false, request:'', subject:'', variant:0, draft:null, openId:null, showHist:60, restingOpen:false, answeredOpen:false, removedOpen:false, generatedOpen:false};
 const REST_DAYS = 30, REPEAT_DAYS = 30;
 const NO_ANSWER = ['forgiveness', 'deceased'];
 function versionById(d, vid){ return d.versions.find(v => v.id === vid) || curVersion(d); }
@@ -4622,8 +4640,8 @@ function duaSection(title, list, idx, opts){
 }
 function tabsMode(){
   const t = document.documentElement.dataset.tabs;
-  if (t === 'rename' || t === 'session' || t === 'timeline') return t;
-  return 'merge';
+  if (t === 'merge' || t === 'rename' || t === 'session' || t === 'timeline') return t;
+  return 'live';
 }
 const TL = { prayer: null };
 function sessionOn(){ try { return sessionStorage.getItem('duaBook.session') === '1'; } catch (e) { return false; } }
@@ -4635,8 +4653,8 @@ function applyTabs(){
   const duasTab = document.querySelector('.tab[data-view=duas]');
   const prayLabel = prayTab && prayTab.querySelector('span');
   const duasLabel = duasTab && duasTab.querySelector('span');
-  const prayName = {rename:'Now', timeline:'Today', session:'Pray', merge:'Pray'}[mode];
-  const duasName = mode === 'merge' ? 'My Duas' : 'Notebook';
+  const prayName = {rename:'Now', timeline:'Today', session:'Pray', merge:'Pray', live:'Pray'}[mode];
+  const duasName = (mode === 'merge' || mode === 'live') ? 'My Duas' : 'Notebook';
   if (prayLabel) prayLabel.textContent = prayName;
   if (duasLabel) duasLabel.textContent = duasName;
   if (prayTab) prayTab.hidden = mode === 'session';
@@ -4658,7 +4676,7 @@ function renderDuas(parent){
   const fileIn = el('input', {type:'file', accept:'application/json,.json', hidden:true});
   fileIn.addEventListener('change', () => { if (fileIn.files[0]) importFile(fileIn.files[0]); fileIn.value = ''; });
   const mode = tabsMode();
-  const notebook = embedded || mode !== 'merge';
+  const notebook = embedded || (mode !== 'merge' && mode !== 'live');
   const sub = mode === 'session' ? 'What you are asking Allah for. Begin a prayer when you are ready. It does not copy this list.'
     : mode === 'timeline' ? 'The living list. Each prayer opens on its own from Today.'
     : mode === 'rename' ? 'Your library. This is not the prayer lineup.'
@@ -4692,8 +4710,16 @@ function renderDuas(parent){
   keepers.forEach(d => (now - Date.parse(lastTouch(d, idx)) > REST_DAYS * MS_DAY ? resting : recent).push(d));
   const byRecent = (a, b) => lastTouch(b, idx).localeCompare(lastTouch(a, idx));
   recent.sort(byRecent); resting.sort(byRecent);
+  function appWritten(d){
+    const hows = (d.versions || []).map(v => v.how);
+    if (!hows.length || hows.some(h => h === 'edited' || h === 'typed' || h === 'migrated' || h === 'imported')) return false;
+    return hows.every(h => h === 'composed' || h === 'suggested' || h === 'refined');
+  }
+  const generated = recent.filter(appWritten), mine = recent.filter(d => !appWritten(d));
   if (!keepers.length && !MY.composer) wrap.appendChild(el('div', {class:'empty', text:'Nothing here yet. Tap + New dua, build one from the Names tab, or keep a dua you pray often.'}));
-  recent.forEach(d => wrap.appendChild(duaCard(d, idx)));
+  mine.forEach(d => wrap.appendChild(duaCard(d, idx)));
+  const genSec = duaSection('Written by the app', generated, idx, {fold:true, key:'generatedOpen', open:MY.generatedOpen});
+  if (genSec) wrap.appendChild(genSec);
   const rs = duaSection('Resting (not made in 30 days)', resting, idx, {fold:true, key:'restingOpen', open:MY.restingOpen}); if (rs) wrap.appendChild(rs);
   const ans = duaSection('Answered', data.duas.filter(d => d.status === 'answered').sort((a, b) => ((b.answered || {}).at || '').localeCompare((a.answered || {}).at || '')), idx, {fold:true, key:'answeredOpen', open:MY.answeredOpen});
   if (ans) wrap.appendChild(ans);
@@ -5006,6 +5032,7 @@ function route(){
   const barTitle = document.getElementById('barTitle');
   const mode = tabsMode();
   const titles = {
+    live: {reference:'Names', pray:'Pray', duas:'My Duas', reflect:'Reflect', history:'History'},
     merge: {reference:'Names', pray:'Pray', duas:'Pray', reflect:'Reflect', history:'History'},
     rename: {reference:'Names', pray:'Now', duas:'Notebook', reflect:'Reflect', history:'History'},
     session: {reference:'Names', pray:'This prayer', duas:'Notebook', reflect:'Reflect', history:'History'},
@@ -5096,9 +5123,10 @@ const Mat = (() => {
      (everything down to the inner guard), so scrolled text slides under the frame and never over its motifs. */
   function into(root, T, A){
     root.querySelectorAll(':scope > .mat').forEach(o => o.remove());
-    const w = root.clientWidth || innerWidth, mk = (cls, h, css) => { const m = document.createElement('div'); m.className = 'mat ' + cls; m.setAttribute('aria-hidden', 'true'); if (css) m.style.cssText = css; m.innerHTML = html(w, h, T, A); return m; };
-    const band = T + CAP;
-    root.insertBefore(mk('mat-cap', band, 'inset:0 0 auto 0;height:' + band + 'px'), root.firstChild);
+    const borderTop = 0, archA = A || T, band = Math.max(CAP, T);
+    const w = root.clientWidth || innerWidth, mk = (cls, h, css) => { const m = document.createElement('div'); m.className = 'mat ' + cls; m.setAttribute('aria-hidden', 'true'); if (css) m.style.cssText = css; m.innerHTML = html(w, h, borderTop, archA); return m; };
+    const bandH = band;
+    root.insertBefore(mk('mat-cap', bandH, 'inset:0 0 auto 0;height:' + bandH + 'px'), root.firstChild);
     root.insertBefore(mk('', innerHeight + 300), root.firstChild);
   }
   function chromeBottom(){
